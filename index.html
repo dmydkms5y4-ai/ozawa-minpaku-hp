@@ -369,6 +369,29 @@
         .plan-table td.pt-price { white-space: normal; }
       }
 
+      /* service comparison table */
+      .compare-title {
+        font-family: "Zen Old Mincho", serif; font-size: 1.5rem; font-weight: 700;
+        margin: 60px 0 20px; color: var(--ink);
+      }
+      .compare-table { width: 100%; border-collapse: collapse; min-width: 560px; }
+      .compare-table th, .compare-table td { padding: 16px 20px; vertical-align: middle; }
+      .compare-table thead th {
+        font-size: 0.9rem; letter-spacing: 0.08em; font-weight: 700; color: var(--ink);
+        border-bottom: 2px solid var(--navy); background: var(--bg-soft); text-align: center;
+      }
+      .compare-table thead th:first-child { text-align: left; }
+      .compare-table tbody tr + tr th, .compare-table tbody tr + tr td { border-top: 1px solid var(--line); }
+      .compare-table tbody th { font-weight: 500; text-align: left; color: var(--ink); font-size: 0.95rem; }
+      .compare-table tbody td { text-align: center; font-size: 1.05rem; }
+      .compare-table .yes { color: var(--accent); }
+      .compare-table .no { color: var(--ink-soft); font-size: 0.95rem; }
+      .compare-note { margin-top: 16px; font-size: 0.88rem; color: var(--ink-soft); }
+      @media (max-width: 640px) {
+        .compare-table th, .compare-table td { padding: 13px 12px; }
+        .compare-title { margin-top: 44px; font-size: 1.3rem; }
+      }
+
       /* area */
       .area-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
       @media (max-width: 860px) { .area-grid { grid-template-columns: 1fr; } }
@@ -668,6 +691,82 @@
             ※表示料金は当社清掃とセットの場合の管理料です（清掃費用は別途お見積もり）。管理のみの場合はライト月額25,000円、スタンダード宿泊売上の15%（最低35,000円）、プレミアム20%（最低45,000円）です。料金は施設の規模・所在地により変わります。<br />
             ※ 各プランに含まれる業務範囲の詳細は、施設の状況を確認のうえ、お見積もり時にご案内します。
           </p>
+          <h3 class="compare-title">サービス内容の比較</h3>
+          <div class="plan-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>サービス項目</th>
+                  <th>ライト</th>
+                  <th>スタンダード</th>
+                  <th>プレミアム</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>法定の住宅宿泊管理業務</th>
+                  <td class="yes">●</td>
+                  <td class="yes">●</td>
+                  <td class="yes">●</td>
+                </tr>
+                <tr>
+                  <th>衛生・安全・施設維持管理</th>
+                  <td class="yes">●</td>
+                  <td class="yes">●</td>
+                  <td class="yes">●</td>
+                </tr>
+                <tr>
+                  <th>宿泊者名簿・必要な案内等</th>
+                  <td class="yes">●</td>
+                  <td class="yes">●</td>
+                  <td class="yes">●</td>
+                </tr>
+                <tr>
+                  <th>苦情受付・必要な現地対応</th>
+                  <td class="yes">●</td>
+                  <td class="yes">●</td>
+                  <td class="yes">●</td>
+                </tr>
+                <tr>
+                  <th>清掃時の設備・備品確認 ※</th>
+                  <td class="yes">●</td>
+                  <td class="yes">●</td>
+                  <td class="yes">●</td>
+                </tr>
+                <tr>
+                  <th>写真付き現地状況報告 ※</th>
+                  <td class="yes">●</td>
+                  <td class="yes">●</td>
+                  <td class="yes">●</td>
+                </tr>
+                <tr>
+                  <th>予約管理・通常のゲスト対応</th>
+                  <td class="no">―</td>
+                  <td class="yes">●</td>
+                  <td class="yes">●</td>
+                </tr>
+                <tr>
+                  <th>チェックイン案内・予約調整</th>
+                  <td class="no">―</td>
+                  <td class="yes">●</td>
+                  <td class="yes">●</td>
+                </tr>
+                <tr>
+                  <th>宿泊料金の調整</th>
+                  <td class="no">―</td>
+                  <td class="no">―</td>
+                  <td class="yes">●</td>
+                </tr>
+                <tr>
+                  <th>OTA掲載改善・収益改善提案</th>
+                  <td class="no">―</td>
+                  <td class="no">―</td>
+                  <td class="yes">●</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="compare-note">※清掃セットは自社清掃時の確認を活用。管理のみは別途点検方法を設定します。</p>
         </div>
       </section>
 
