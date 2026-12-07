@@ -215,13 +215,18 @@
       }
       .hero-badge {
         align-self: flex-start;
+        max-width: 100%;
         border: 1px solid rgba(255, 255, 255, 0.65);
         background: rgba(10, 28, 38, 0.45);
         border-radius: 999px; padding: 8px 18px;
         font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em;
+        line-height: 1.6;
         margin-bottom: 22px;
       }
-      .hero-badge strong { color: #ecd9a8; font-weight: 700; }
+      .hero-badge strong { color: #ecd9a8; font-weight: 700; white-space: nowrap; }
+      @media (max-width: 640px) {
+        .hero-badge { font-size: 0.78rem; letter-spacing: 0.03em; padding: 8px 14px; border-radius: 16px; }
+      }
       .hero-limit {
         align-self: flex-start;
         background: #ecd9a8; color: #102a38;
@@ -342,6 +347,27 @@
       .price-row .price small { font-size: 0.85rem; font-weight: 700; }
       .price-row .min { font-size: 0.8rem; color: var(--ink-soft); }
       .plans-note { margin-top: 26px; font-size: 0.88rem; color: var(--ink-soft); }
+
+      /* plan comparison table */
+      .plan-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+      .plan-table { width: 100%; border-collapse: collapse; min-width: 560px; }
+      .plan-table th, .plan-table td { padding: 20px 24px; text-align: left; vertical-align: middle; }
+      .plan-table thead th {
+        font-size: 0.8rem; letter-spacing: 0.12em; color: var(--ink-soft); font-weight: 700;
+        border-bottom: 2px solid var(--navy); background: var(--bg-soft);
+      }
+      .plan-table tbody tr + tr th, .plan-table tbody tr + tr td { border-top: 1px solid var(--line); }
+      .plan-table tbody th {
+        font-family: "Zen Old Mincho", serif; font-size: 1.15rem; font-weight: 700; white-space: nowrap; width: 22%;
+      }
+      .plan-table tbody td { color: var(--ink-soft); font-size: 0.95rem; }
+      .plan-table td.pt-price {
+        font-family: "Zen Old Mincho", serif; font-weight: 900; font-size: 1.15rem; color: var(--navy); white-space: nowrap; width: 30%;
+      }
+      @media (max-width: 640px) {
+        .plan-table th, .plan-table td { padding: 16px 16px; }
+        .plan-table td.pt-price { white-space: normal; }
+      }
 
       /* area */
       .area-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
@@ -610,51 +636,36 @@
             <h2>料金プラン</h2>
             <p>管理・運営代行の料金プランは3種類。施設の規模や任せたい範囲に合わせてお選びいただけます。</p>
           </div>
-          <div class="plans">
-            <div class="plan">
-              <h3>ライト</h3>
-              <p class="plan-for">基本の管理を任せたい方に</p>
-              <div class="price-row">
-                <div class="cond">自社の清掃セットをご利用の場合</div>
-                <div class="price">¥15,000<small> / 月</small></div>
-              </div>
-              <div class="price-row">
-                <div class="cond">管理のみの場合</div>
-                <div class="price">¥25,000<small> / 月</small></div>
-              </div>
-            </div>
-            <div class="plan featured">
-              <span class="tag">おすすめ</span>
-              <h3>スタンダード</h3>
-              <p class="plan-for">運営の中心を任せたい方に</p>
-              <div class="price-row">
-                <div class="cond">自社の清掃セットをご利用の場合</div>
-                <div class="price">売上の12<small>%</small></div>
-                <div class="min">最低 ¥25,000 / 月</div>
-              </div>
-              <div class="price-row">
-                <div class="cond">管理のみの場合</div>
-                <div class="price">売上の15<small>%</small></div>
-                <div class="min">最低 ¥35,000 / 月</div>
-              </div>
-            </div>
-            <div class="plan">
-              <h3>プレミアム</h3>
-              <p class="plan-for">運営を包括的に任せたい方に</p>
-              <div class="price-row">
-                <div class="cond">自社の清掃セットをご利用の場合</div>
-                <div class="price">売上の18<small>%</small></div>
-                <div class="min">最低 ¥35,000 / 月</div>
-              </div>
-              <div class="price-row">
-                <div class="cond">管理のみの場合</div>
-                <div class="price">売上の20<small>%</small></div>
-                <div class="min">最低 ¥45,000 / 月</div>
-              </div>
-            </div>
+          <div class="plan-table-wrap">
+            <table class="plan-table">
+              <thead>
+                <tr>
+                  <th>プラン</th>
+                  <th>内容の目安</th>
+                  <th>料金（税別）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>ライト</th>
+                  <td>管理業務の基本セット</td>
+                  <td class="pt-price">月額15,000円〜</td>
+                </tr>
+                <tr>
+                  <th>スタンダード</th>
+                  <td>予約・ゲスト対応を含む運営代行</td>
+                  <td class="pt-price">宿泊売上の12%〜（最低25,000円）</td>
+                </tr>
+                <tr>
+                  <th>プレミアム</th>
+                  <td>価格最適化・集客施策まで含む</td>
+                  <td class="pt-price">宿泊売上の18%〜（最低35,000円）</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
           <p class="plans-note">
-            ※ 表示価格はすべて税別です。清掃費は別途いただきます。<br />
+            ※表示料金は当社清掃とセットの場合の管理料です（清掃費用は別途お見積もり）。管理のみの場合はライト月額25,000円、スタンダード宿泊売上の15%（最低35,000円）、プレミアム20%（最低45,000円）です。料金は施設の規模・所在地により変わります。<br />
             ※ 各プランに含まれる業務範囲の詳細は、施設の状況を確認のうえ、お見積もり時にご案内します。
           </p>
         </div>
