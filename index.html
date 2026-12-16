@@ -200,18 +200,23 @@
       @media (max-width: 860px) { nav.main a:not(.header-cta) { display: none; } }
 
       /* ---------- hero ---------- */
-      .hero { position: relative; color: #fff; }
+      .hero { position: relative; color: #fff; min-height: min(78vh, 640px); }
       .hero img.hero-photo {
-        width: 100%; height: min(78vh, 640px); object-fit: cover; object-position: center 38%;
+        position: absolute; inset: 0;
+        width: 100%; height: 100%; object-fit: cover; object-position: center 38%;
       }
+      @media (max-width: 640px) { .hero { min-height: 0; } }
       .hero::after {
         content: ""; position: absolute; inset: 0;
         background: linear-gradient(180deg, rgba(10, 28, 38, 0.28) 0%, rgba(10, 28, 38, 0.55) 62%, rgba(10, 28, 38, 0.78) 100%);
       }
       .hero-in {
-        position: absolute; inset: 0; z-index: 1;
+        position: relative; z-index: 1; min-height: inherit;
         display: flex; flex-direction: column; justify-content: flex-end;
-        padding-bottom: 56px;
+        padding-top: 40px; padding-bottom: 56px;
+      }
+      @media (max-width: 640px) {
+        .hero-in { padding-top: 32px; padding-bottom: 40px; }
       }
       .hero-badge {
         align-self: flex-start;
